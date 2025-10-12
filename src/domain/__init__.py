@@ -1,0 +1,1 @@
+"""Enhanced GitLab domain models."""

@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "gitlab-mcp-server": {
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "--env", "GITLAB_URL=https://base-gitlab.domain.com",
+        "--env", "GITLAB_TOKEN=XXFFSS",
+        "--env", "MCP_TRANSPORT=stdio",
+        "--env", "GITLAB_TIMEOUT=30",
+        "--env", "GITLAB_SSL_VERIFY=false",
+        "--env", "READ_ONLY_MODE=true",
+        "--env", "CACHE_TTL=300",
+        "--env", "RATE_LIMIT_REQUESTS=100",
+        "--env", "RATE_LIMIT_WINDOW=60",
+        "--env", "LOG_LEVEL=INFO",
+        "s13dc/gitlab-mcp-server:latest"
+      ]
+    }
+  }
+}
