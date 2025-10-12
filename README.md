@@ -1,4 +1,4 @@
-# EGMA: Enhanced GitLab MCP API 
+# EGMA: Enhanced GitLab MCP API Server
 
 A Model Context Protocol (MCP) server for GitLab integration, built with the official **python-gitlab SDK**. Provides AI assistants with intelligent GitLab access through 143+ specialized tools.
 
@@ -102,7 +102,7 @@ The interaction sequence shows:
 ### Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/13shivam/gitlab-mcp-server.git
 cd gitlab-mcp-server
 python3 -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
@@ -235,7 +235,7 @@ System:
 **With UV (Recommended):**
 ```bash
 # Install UV: https://github.com/astral-sh/uv
-git clone <repository-url>
+git clone https://github.com/13shivam/gitlab-mcp-server.git
 cd gitlab-mcp-server
 uv venv
 source .venv/bin/activate
@@ -244,7 +244,7 @@ uv pip install -e ".[dev]"
 
 **With Classic pip:**
 ```bash
-git clone <repository-url>
+git clone https://github.com/13shivam/gitlab-mcp-server.git
 cd gitlab-mcp-server
 python3 -m venv .venv
 source .venv/bin/activate
