@@ -1,0 +1,19 @@
+# Default owners for everything
+* @13shivam
+
+# Core components
+/src/core/ @13shivam
+/src/gitlab_client.py @13shivam
+
+# Tools
+/src/tools/ @13shivam
+
+# Intelligence layer
+/src/intelligence/ @13shivam
+
+# CI/CD
+/.github/ @13shivam
+
+# Documentation
+*.md @13shivam
+/docs/ @13shivam

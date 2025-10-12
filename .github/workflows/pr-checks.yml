@@ -1,0 +1,53 @@
+name: PR Quality Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -e ".[dev]"
+    
+    - name: Run full test suite
+      run: pytest tests/ -v --cov=src/ --cov-report=term --cov-fail-under=70
+    
+    - name: Check code quality
+      run: |
+        ruff check src/ tests/
+        ruff format --check src/ tests/
+    
+    - name: Validate package build
+      run: |
+        pip install build
+        python -m build
+    
+    - name: PR size check
+      run: |
+        CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | wc -l)
+        echo "Changed files: $CHANGED_FILES"
+        if [ $CHANGED_FILES -gt 50 ]; then
+          echo "::warning::PR contains $CHANGED_FILES files. Consider splitting into smaller PRs."
+        fi
+    
+    - name: Comment coverage
+      if: always()
+      uses: py-cov-action/python-coverage-comment-action@v3
+      with:
+        GITHUB_TOKEN: ${{ github.token }}
+        MINIMUM_GREEN: 80
+        MINIMUM_ORANGE: 70
