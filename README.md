@@ -1,4 +1,4 @@
-# EGMA: Enhanced GitLab MCP API 
+# EGMA: Enhanced GitLab MCP API Server
 
 A Model Context Protocol (MCP) server for GitLab integration, built with the official **python-gitlab SDK**. Provides AI assistants with intelligent GitLab access through 143+ specialized tools.
 

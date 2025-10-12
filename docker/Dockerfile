@@ -2,6 +2,10 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
+# Add metadata for multi-arch support
+LABEL org.opencontainers.image.source="https://github.com/13shivam/gitlab-mcp-server"
+LABEL org.opencontainers.image.description="GitLab MCP Server - Multi-architecture support"
+
 # Install system dependencies
 RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
 
