@@ -6,7 +6,7 @@ authors = [{name = "13shivam", email = "github.com/@13shivam"}]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "fastmcp>=2.3.4,<2.4.0",
+    "fastmcp>=2.3.4,<2.14.0",
     "python-gitlab>=4.0.0",
     "pydantic>=2.10.0",
     "python-dotenv>=1.0.1",
