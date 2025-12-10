@@ -33,6 +33,8 @@ def register_mr_tools(mcp, gitlab_client, settings):
             author_username: Optional[str] = None,
             assignee_username: Optional[str] = None,
             max_results: int = 20,
+            created_after: Optional[str] = None,
+            created_before: Optional[str] = None,
             conversation_context: Optional[str] = None
     ) -> Dict[str, Any]:
         """List merge requests with filtering options."""
@@ -53,6 +55,10 @@ def register_mr_tools(mcp, gitlab_client, settings):
                 query_params["author_username"] = author_username
             if assignee_username:
                 query_params["assignee_username"] = assignee_username
+            if created_after:
+                query_params["created_after"] = created_after
+            if created_before:
+                query_params["created_before"] = created_before
 
             mrs = await gitlab_client.get_merge_requests(project_id, **query_params)
             return {
